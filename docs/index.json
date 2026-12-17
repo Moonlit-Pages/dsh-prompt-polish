@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "title": "Prompt Polish",
+  "description": "Prompt polish for DeepSeek Harness",
+  "metadata": {
+    "sortKeys": {
+      "github_stars": {
+        "title": {
+          "en": "GitHub stars",
+          "zh": "GitHub 星标数"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-prompt-polish",
+      "title": {
+        "en": "Prompt polish",
+        "zh": "提示词优化"
+      },
+      "description": {
+        "en": "Adds an AI polish button and three styles to the left of the composer: rewrite the draft, write it back without sending, and undo in one click.",
+        "zh": "在输入框左侧添加「AI 润色」按钮与三档风格：用当前模型润色草稿，结果写回但不发送，一键撤销恢复原文。"
+      },
+      "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDM2IDM2Ij4KICA8cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHJ4PSI5IiBmaWxsPSIjMWY2ZmViIi8+CiAgPHBhdGggZD0iTTE2LjQgNi4ybDIuMiA2LjMgNi4zIDIuMi02LjMgMi4yLTIuMiA2LjMtMi4yLTYuMy02LjMtMi4yIDYuMy0yLjIgMi4yLTYuM3oiIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNMjYuNCAyMC4ybDEuMiAzLjQgMy40IDEuMi0zLjQgMS4yLTEuMiAzLjQtMS4yLTMuNC0zLjQtMS4yIDMuNC0xLjIgMS4yLTMuNHoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNzIiLz4KICA8cGF0aCBkPSJNMTAuNiAyMi42aDUuMWEzIDMgMCAxIDEgMCA2aC0yLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTEyLjkgMjAuMmwtMi4zIDIuNCAyLjMgMi40IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIG9wYWNpdHk9IjAuOSIvPgo8L3N2Zz4K",
+      "author": "Moonlit Pages",
+      "homepage": "https://github.com/Moonlit-Pages/dsh-prompt-polish#readme",
+      "repository": {
+        "url": "https://github.com/Moonlit-Pages/dsh-prompt-polish"
+      },
+      "metadata": {
+        "keywords": [
+          "deepseek",
+          "harness",
+          "dsh",
+          "dsh-plugin",
+          "prompt",
+          "prompt-engineering",
+          "composer"
+        ],
+        "sortKeys": {
+          "github_stars": 0
+        }
+      },
+      "versions": [
+        {
+          "version": "0.3.1",
+          "publishTimestamp": 1797489263,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Moonlit-Pages/dsh-prompt-polish",
+            "commit": "cf1d93882c307176c1379d3b115b34e2bcbb1a0e"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.3"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "publishTimestamp": 1795872747,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/Moonlit-Pages/dsh-prompt-polish",
+            "commit": "e5cac152b4616460c91ff6a16d649b470f92cb35"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.1 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
