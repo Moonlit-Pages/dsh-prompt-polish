@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-17
+
+- Added package authorship, source repository, homepage and issue links for DSH plugin-index metadata.
+- Set the DSH compatibility range to the tested `^0.3.0-rc.3` runtime line.
+- Documented installation through the repository's self-published Git plugin index and removed ambiguity around the stale unscoped npm release.
+- Added the machine-readable index, its source list, and the maintainer publishing procedure under `docs/` and `market/`.
+
 ## 0.3.0 — 2026-11-28
 
 - P0: added a slot-level React error boundary so a component crash cannot blank the composer.

@@ -1,0 +1,4 @@
+# Source list for the official DSH plugin-index reference generator.
+# This repository currently distributes from a pinned Git release commit.
+# Do not add the unscoped npm name until its ownership and current release are verified.
+https://github.com/Moonlit-Pages/dsh-prompt-polish
