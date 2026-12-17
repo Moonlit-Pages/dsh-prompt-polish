@@ -1,8 +1,12 @@
 # 提示词优化（dsh-prompt-polish）
 
+[简体中文](README.md) | [English](README.en.md)
+
+![提示词优化：输入框内的「AI 润色」按钮把草稿改写成结构化提示词并写回，不自动发送](https://raw.githubusercontent.com/Moonlit-Pages/dsh-prompt-polish/main/docs/assets/dsh-prompt-polish-zh.png)
+
 在 DeepSeek Harness 的输入框工具栏左侧加「**AI 润色**」按钮，带三档风格、可选会话上下文、请求详情、多步撤销与继续润色。结果写回输入框供你确认，**不会自动发送**。
 
-> 当前版本 `0.3.1`，支持的 DSH 范围是 `^0.3.0-rc.3`，本次以 `0.3.0-rc.3` 为验证目标；56 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
+> 当前版本 `0.3.2`，支持的 DSH 范围是 `^0.3.0-rc.3`，本次以 `0.3.0-rc.3` 为验证目标；56 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
 
 - **AI 润色**：把当前草稿发给 Host，用当前会话/工作区已配置的模型重写成更清晰、结构化、可执行的提示词，然后写回输入框；不自动发送。
 - **三档风格**：`结构化`（编号要求 + 输出形态）、`简洁`（最短无歧义版本）、`详细`（范围、约束、边界情况、验收标准）。选择会记住，只保存风格名，不保存正文。
@@ -20,7 +24,15 @@
 
 ## 安装
 
-### 通过「发现」安装（推荐）
+### 通过 npm 安装（推荐）
+
+```sh
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.3.2
+```
+
+安装后重启 DeepSeek Harness；已有页面刷新一次即可加载客户端部分。`npm view @moonlitpages/dsh-prompt-polish version` 应返回 `0.3.2`；`npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` 也应指向当前稳定版。npm 包的所有者与维护者为 `moonlitpages`（显示名 **Moonlit Pages**）。
+
+### 通过「发现」安装
 
 1. 打开 **设置 → 插件**，在**实验性插件**中启用**自定义插件索引**。
 2. 进入**发现 → 添加索引源**，填入下面的 HTTPS 地址：
@@ -29,14 +41,16 @@
    https://moonlit-pages.github.io/dsh-prompt-polish/index.json
    ```
 
-3. 搜索 **Prompt polish／提示词优化**，确认卡片来源是指向 `Moonlit-Pages/dsh-prompt-polish` 的 Git 仓库及固定提交，再安装并启用。
+3. 搜索 **Prompt polish／提示词优化**，确认卡片来源是 npm 包 `@moonlitpages/dsh-prompt-polish`、版本为 `0.3.2` 或更高稳定版，再安装并启用。
 4. 刷新页面；输入框工具栏左侧会出现「AI 润色」按钮和风格选择。
 
-该索引由本仓库自行托管，不是 DeepSeek 官方索引。DSH 会检查索引格式和版本兼容性；索引中的说明由发布者提供。仓库用官方参考生成器根据 Git 版本生成索引，源列表在 [`market/plugins.txt`](market/plugins.txt)，维护步骤在 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
+该索引由本仓库自行托管，不是 DeepSeek 官方索引。DSH 会检查索引格式和版本兼容性；索引中的说明由发布者提供。仓库用官方参考生成器根据 npm 发布版本生成索引，源列表在 [`market/plugins.txt`](market/plugins.txt)，维护步骤在 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
 
-> **npm 提示：** 当前版本通过上面的 Git 索引分发。公共 npm 上同名的 `dsh-prompt-polish@0.1.0` 是旧版本，不包含 `0.3.x` 的功能或当前兼容声明；不要把该 npm 版本当作本仓库当前发布。
+> **独立的 npm 包：** 从 `0.3.2` 起，本项目发布在新的 scoped 包 `@moonlitpages/dsh-prompt-polish`。公共 npm 上不带 scope 的同名 `dsh-prompt-polish@0.1.0` 是另外的旧发行物，不由 Moonlit Pages 维护，也不是本仓库的当前版本或依赖。
 
 ### 通过插件面板
+
+以下方式用于安装本地检出目录或开发中的版本：
 
 1. 打开 **设置 → 插件 → 添加插件**。
 2. 选择本目录（含 `package.json` 的目录）。

@@ -11,15 +11,21 @@ Adds an **AI polish** button on the left of the composer tool row, a three-way s
 
 ## Install
 
-For the published Git index, open **Settings → Plugins**, enable **Custom plugin index** under experimental plugins, then open **Discover → Add index source** and enter:
+Install from npm:
+
+```sh
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.3.2
+```
+
+Or open **Settings → Plugins**, enable **Custom plugin index** under experimental plugins, then open **Discover → Add index source** and enter:
 
 ```text
 https://moonlit-pages.github.io/dsh-prompt-polish/index.json
 ```
 
-Search for **Prompt polish**, confirm the source points to the Git repository commit for `Moonlit-Pages/dsh-prompt-polish`, then install and enable it. The index is self-hosted by this repository; it is not an official DeepSeek index.
+Search for **Prompt polish**, confirm the source is npm package `@moonlitpages/dsh-prompt-polish` at a compatible version, then install and enable it. The index is self-hosted by this repository; it is not an official DeepSeek index. The unscoped npm package `dsh-prompt-polish@0.1.0` is a separate historical release and is not this package.
 
-For a local checkout, open **Settings → Plugins → Add plugin**, choose this directory (the one containing `package.json`), enable it, then reload the page. The button appears in the composer tool row. The current release targets DSH `^0.3.0-rc.3` and does not use the stale unscoped npm `0.1.0` release.
+For a local checkout, open **Settings → Plugins → Add plugin**, choose this directory (the one containing `package.json`), enable it, then reload the page. The button appears in the composer tool row. The current release targets DSH `^0.3.0-rc.3`.
 
 ## Behaviour
 

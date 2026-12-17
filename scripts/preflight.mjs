@@ -31,7 +31,7 @@ async function check(name, fn) {
 }
 
 await check('manifest essentials', () => {
-  assert.match(manifest.name, /^[a-z0-9-]+$/, 'name must be a valid npm package name');
+  assert.match(manifest.name, /^(?:@[a-z0-9-]+\/)?[a-z0-9-]+$/, 'name must be a valid unscoped or scoped npm package name');
   assert.equal(manifest.type, 'module');
   assert.equal(manifest.exports['.'], './lib/index.js');
   assert.equal(manifest.exports['./client'], './lib/client.js');

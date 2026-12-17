@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 — 2026-12-17
+
+- Split the README into complete Chinese and English editions, with matching product overview images.
+- Published the independent scoped package `@moonlitpages/dsh-prompt-polish` on npm as the current `latest` release and moved index generation to that npm source.
+- Included `README.en.md` and the index source list in the package archive.
+
 ## 0.3.1 — 2026-12-17
 
 - Added package authorship, source repository, homepage and issue links for DSH plugin-index metadata.

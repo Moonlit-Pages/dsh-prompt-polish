@@ -61,7 +61,7 @@ test('health reports the plugin, version, and limits', async () => {
   const res = makeRes();
   await build()[0].handler(makeReq({ method: 'GET' }), res);
   assert.equal(res.statusCode, 200);
-  assert.equal(res.json().value.plugin, 'dsh-prompt-polish');
+  assert.equal(res.json().value.plugin, '@moonlitpages/dsh-prompt-polish');
   assert.equal(res.json().value.version, '0.3.0');
   assert.equal(res.json().value.limits.maxInputChars, 20);
   assert.deepEqual(res.json().value.styles, ['structured', 'concise', 'detailed']);

@@ -5,7 +5,7 @@
 # 覆盖时要把想保留的字段一并写全。
 - insert:
     - id: prompt-polish
-      name: 'dsh-prompt-polish'
+      name: '@moonlitpages/dsh-prompt-polish'
       config:
         # 单次润色的输入上限（字符）。超过时前端直接禁用并提示，不发模型请求。
         maxInputChars: 12000

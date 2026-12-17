@@ -1,9 +1,12 @@
 {
-  "name": "dsh-prompt-polish",
-  "version": "0.3.1",
+  "name": "@moonlitpages/dsh-prompt-polish",
+  "version": "0.3.2",
   "description": "Composer toolbar prompt polish: three styles, optional session context, request details, and multi-step undo.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Moonlit Pages",
   "homepage": "https://github.com/Moonlit-Pages/dsh-prompt-polish#readme",
   "repository": {
@@ -41,8 +44,10 @@
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
+    "README.en.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "market/plugins.txt"
   ],
   "scripts": {
     "test": "node --test test/optimizer.test.mjs test/routes.test.mjs test/context.test.mjs test/client.test.mjs",
