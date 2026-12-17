@@ -15,7 +15,7 @@
   },
   "plugins": [
     {
-      "name": "dsh-prompt-polish",
+      "name": "@moonlitpages/dsh-prompt-polish",
       "title": {
         "en": "Prompt polish",
         "zh": "提示词优化"
@@ -46,27 +46,13 @@
       },
       "versions": [
         {
-          "version": "0.3.1",
-          "publishTimestamp": 1797489263,
+          "version": "0.3.2",
+          "publishTimestamp": 1797491915,
           "source": {
-            "type": "git",
-            "url": "https://github.com/Moonlit-Pages/dsh-prompt-polish",
-            "commit": "cf1d93882c307176c1379d3b115b34e2bcbb1a0e"
+            "type": "npm"
           },
           "engines": {
             "dsh": "^0.3.0-rc.3"
-          }
-        },
-        {
-          "version": "0.3.0",
-          "publishTimestamp": 1795872747,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/Moonlit-Pages/dsh-prompt-polish",
-            "commit": "e5cac152b4616460c91ff6a16d649b470f92cb35"
-          },
-          "engines": {
-            "dsh": ">=0.2.0-rc.1 <0.3.0"
           }
         }
       ]
