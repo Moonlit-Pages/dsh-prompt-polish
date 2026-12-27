@@ -35,7 +35,8 @@ npm 包 `@moonlitpages/dsh-prompt-polish` 是独立的新包，也是规范分�
    pnpm --filter @deepseek-ai/dsh-plugin-market-generator start \
      --input /absolute/path/dsh-prompt-polish/market/plugins.txt \
      --output /absolute/path/dsh-prompt-polish/docs/index.json \
-     --title "Prompt Polish"
+     --title "Prompt Polish" \
+     --description "Prompt polish for DeepSeek Harness"
    ```
 
    需要 `GITHUB_TOKEN` 时才采集 star 数；基本索引不依赖该指标。生成器只读取包，不安装或执行它，而且会在写出前用 `@deepseek-ai/dsh-plugin-market-index` 校验结果。非零退出码不能发布。
