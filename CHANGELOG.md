@@ -7,7 +7,7 @@
 - The model must return strict JSON with one suggestion, cited evidence ids, and confidence. Unknown ids, unsupported backticked paths/commands/URLs/numbers, secret-shaped output, invalid JSON, missing evidence, and oversized suggestions are rejected with no card.
 - Added `nextStepModel` (default `false`), `nextStepTimeoutMs` (8000), `nextStepMaxContextChars` (6000), and `nextStepMaxTokens` (260). A missing route, provider failure, timeout, or insufficient context leaves local-only behavior intact.
 - Added 6 model-path/config tests. The suite now has 77 tests.
-- Verified in the live DSH desktop app: an ordinary status summary produced a grounded model card, and **Use** filled the editable composer without adding a turn. npm publication remains blocked by the account's EOTP requirement; GitHub Release is the current distribution channel.
+- Verified in the live DSH desktop app: an ordinary status summary produced a grounded model card, and **Use** filled the editable composer without adding a turn. Published as `@moonlitpages/dsh-prompt-polish@0.6.0` on npm (`latest`) and as GitHub Release `v0.6.0`.
 
 ## 0.5.0 — 2026-12-28
 
@@ -15,7 +15,7 @@
 - Added `GET api/dsh-prompt-polish/next-step`, gated by the same browser-session check as the polish route. It reads the latest committed turn, rejects running/aborted turns, pending background jobs, replies that ask the user for input, and secret-shaped checklist items.
 - Existing draft protection is reused for accepting a suggestion: the current editor revision must equal the revision captured when the suggestion arrived, and the live draft must still be empty.
 - Fixed the Host evidence reader to use `sessionQuery.readSession()` (full raw log), because `listEvents()` returns metadata without event payloads. Verified end-to-end in the running DSH desktop app: the card appeared after a turn ended, stayed unsent, and Use filled the composer without adding a turn.
-- Added next-step/config tests and updated the client registration test; the suite now has 71 tests. Published to GitHub as a source release; npm publication remains at 0.4.0 until the npm release is prepared separately.
+- Added next-step/config tests and updated the client registration test; the suite now has 71 tests. Published to GitHub as a source release; the npm publication was initially skipped and later superseded by 0.6.0.
 
 ## 0.4.0 — 2026-12-27
 

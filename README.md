@@ -6,7 +6,7 @@
 
 在 DeepSeek Harness 的输入框工具栏左侧加「**AI 润色**」按钮，带三档风格、可选会话上下文、请求详情、多步撤销与继续润色。结果写回输入框供你确认，**不会自动发送**。
 
-> 当前 GitHub Release 为 `0.6.0`；npm 发布仍被账号的 EOTP 校验阻塞，latest 暂为 `0.4.0`。支持的 DSH 范围是 `^0.4.0-rc.1`，本次以 `0.4.0-rc.1` 为验证目标；77 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
+> 当前 GitHub Release 与 npm latest 均为 `0.6.0`。支持的 DSH 范围是 `^0.4.0-rc.1`，本次以 `0.4.0-rc.1` 为验证目标；77 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
 
 - **AI 润色**：把当前草稿发给 Host，用当前会话/工作区已配置的模型重写成更清晰、结构化、可执行的提示词，然后写回输入框；不自动发送。
 - **下一步建议（0.6.0，本地规则 + 可选模型）**：本轮稳定结束、输入框为空且窗口在前台约 2 秒后，输入框上方可能出现一张建议卡片。本地规则优先处理失败的工具结果和未勾选的 `- [ ]` 待办；开启可选的 `nextStepModel` 后，普通讨论也可基于证据包生成一条带引用的建议。点击「采用」才填入草稿，可继续修改，不会自动发送。
@@ -25,27 +25,27 @@
 
 ## 安装
 
-### 从 GitHub Release 安装 0.6.0（包含模型下一步建议）
+### 从 GitHub Release 安装 0.6.0
 
-`0.6.0` 目前通过 GitHub 发布。打开 [v0.6.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.6.0)，下载并解压 **Source code (zip)**，然后在 DSH 的 **设置 → 插件 → 添加插件** 中选择解压后的目录并启用。也可以在本地 checkout 后执行 `plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polish")`。
+`0.6.0` 同时通过 npm 和 GitHub 发布。打开 [v0.6.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.6.0)，下载并解压 **Source code (zip)**，然后在 DSH 的 **设置 → 插件 → 添加插件** 中选择解压后的目录并启用。也可以在本地 checkout 后执行 `plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polish")`。
 
-重启 DeepSeek Harness；已有页面刷新后可加载新的客户端半。npm 上的 `0.4.0` 不包含这个功能。
+重启 DeepSeek Harness；已有页面刷新后可加载新的客户端半。
 
 ### 通过 npm 安装（推荐）
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.6.0
 ```
 
-安装后重启 DeepSeek Harness；已有页面刷新一次即可加载客户端部分。`npm view @moonlitpages/dsh-prompt-polish version` 应返回 `0.4.0`；`npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` 也应指向当前稳定版。npm 包的所有者与维护者为 `moonlitpages`（显示名 **Moonlit Pages**）。
+安装后重启 DeepSeek Harness；已有页面刷新一次即可加载客户端部分。`npm view @moonlitpages/dsh-prompt-polish version` 应返回 `0.6.0`；`npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` 也应指向当前稳定版。npm 包的所有者与维护者为 `moonlitpages`（显示名 **Moonlit Pages**）。
 
-> **必须写完整版本号，尤其在发布后 24 小时内。** pnpm 11 默认启用 `minimumReleaseAge`；只写包名、不锁版本的安装可能选中超过 24 小时的旧版 `0.3.2`（只兼容 DSH 0.3），从而报「`@moonlitpages/dsh-prompt-polish@0.3.2` 与 DSH 0.4.0-rc.1 不兼容」。「发现」里的安装按钮会带上精确版本，不走这条未锁版本的回退路径。
+> **必须写完整版本号，尤其在发布后 24 小时内。** pnpm 11 默认启用 `minimumReleaseAge`；只写包名、不锁版本的安装可能暂时回退到较旧版本。「发现」里的安装按钮会带上精确版本，不走这条未锁版本的回退路径。
 >
-> 若已遇到该报错：先在 **设置 → 插件** 卸载不兼容的 `0.3.2`（若仍在列表中），再使用上面的精确版本命令，或在「发现」中确认版本为 `0.4.0` 后安装。用精确版本安装时 pnpm 会把该版本写入 profile 的 `minimumReleaseAgeExclude`。若 profile 显式启用了 `minimumReleaseAgeStrict: true` 并报 `ERR_PNPM_NO_MATURE_MATCHING_VERSION`，请先在该 profile 的 `pnpm-workspace.yaml` 中加入：
+> 若遇到版本回退或兼容报错：先在 **设置 → 插件** 卸载不兼容或过旧的版本，再使用上面的精确版本命令，或在「发现」中确认版本为 `0.6.0` 后安装。用精确版本安装时 pnpm 会把该版本写入 profile 的 `minimumReleaseAgeExclude`。若 profile 显式启用了 `minimumReleaseAgeStrict: true` 并报 `ERR_PNPM_NO_MATURE_MATCHING_VERSION`，请先在该 profile 的 `pnpm-workspace.yaml` 中加入：
 >
 > ```yaml
 > minimumReleaseAgeExclude:
->   - '@moonlitpages/dsh-prompt-polish@0.4.0'
+>   - '@moonlitpages/dsh-prompt-polish@0.6.0'
 > ```
 >
 > 然后重试。不要给 `0.3.2` 授予 DSH 版本豁免来绕过兼容检查。
@@ -59,7 +59,7 @@ dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
    https://moonlit-pages.github.io/dsh-prompt-polish/index.json
    ```
 
-3. 搜索 **Prompt polish／提示词优化**，确认卡片来源是 npm 包 `@moonlitpages/dsh-prompt-polish`、版本为 `0.4.0` 或更高稳定版，再安装并启用。
+3. 搜索 **Prompt polish／提示词优化**，确认卡片来源是 npm 包 `@moonlitpages/dsh-prompt-polish`、版本为 `0.6.0` 或更高稳定版，再安装并启用。
 4. 刷新页面；输入框工具栏左侧会出现「AI 润色」按钮和风格选择。
 
 该索引由本仓库自行托管，不是 DeepSeek 官方索引。DSH 会检查索引格式和版本兼容性；索引中的说明由发布者提供。仓库用官方参考生成器根据 npm 发布版本生成索引，源列表在 [`market/plugins.txt`](market/plugins.txt)，维护步骤在 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
