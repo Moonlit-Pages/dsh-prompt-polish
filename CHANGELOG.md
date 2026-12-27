@@ -15,6 +15,7 @@
 - Both adaptations are client-local and reset naturally when the seven-day events age out. Clearing site storage also resets them.
 - Updated the host route to forward `refresh=1` and `model=0`, with local rules still taking priority and all 0.6 evidence validation unchanged.
 - Added feedback-policy, refresh-flag, and refreshed-prompt tests. The suite now has 79 tests. Verified in the live DSH desktop app that a model card exposes Try another, the refresh returns another candidate, and the refreshed card no longer offers the button.
+- Published as GitHub Release `v0.8.0`. npm `0.8.0` still requires an interactive OTP from the maintainer; npm latest remains `0.6.0` until that publish completes.
 
 ## 0.6.0 — 2026-12-28
 

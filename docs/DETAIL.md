@@ -12,10 +12,10 @@ Adds an **AI polish** button on the left of the composer tool row, a three-way s
 
 ## Install
 
-`0.8.0` is available from npm (`latest`) and from the [GitHub Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0). Install from npm:
+`0.8.0` is available from the [GitHub Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0). npm latest remains `0.6.0`; `0.8.0` requires an interactive npm OTP before it can be published. The current npm version is:
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.8.0
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.6.0
 ```
 
 Or open **Settings → Plugins**, enable **Custom plugin index** under experimental plugins, then open **Discover → Add index source** and enter:
