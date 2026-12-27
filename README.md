@@ -6,9 +6,10 @@
 
 在 DeepSeek Harness 的输入框工具栏左侧加「**AI 润色**」按钮，带三档风格、可选会话上下文、请求详情、多步撤销与继续润色。结果写回输入框供你确认，**不会自动发送**。
 
-> 当前版本 `0.4.0`，支持的 DSH 范围是 `^0.4.0-rc.1`，本次以 `0.4.0-rc.1` 为验证目标；56 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
+> 当前 GitHub Release 为 `0.5.0`；npm 上的 latest 在另行发布前仍为 `0.4.0`。支持的 DSH 范围是 `^0.4.0-rc.1`，本次以 `0.4.0-rc.1` 为验证目标；71 项自动化测试和包预检均通过。最低 Node.js 版本为 20.11。
 
 - **AI 润色**：把当前草稿发给 Host，用当前会话/工作区已配置的模型重写成更清晰、结构化、可执行的提示词，然后写回输入框；不自动发送。
+- **下一步建议（0.5.0，本地规则）**：本轮稳定结束、输入框为空且窗口在前台约 2 秒后，输入框上方可能出现一张建议卡片。只根据最近一次失败的工具结果或最终回答中未勾选的 `- [ ]` 待办生成一条提示词；点击「采用」才填入草稿，可继续修改，不会自动发送。不调用模型。
 - **三档风格**：`结构化`（编号要求 + 输出形态）、`简洁`（最短无歧义版本）、`详细`（范围、约束、边界情况、验收标准）。选择会记住，只保存风格名，不保存正文。
 - **多步撤销**：每次成功润色都会记录一步（最多 5 步），「撤销」逐步回退，不会重新调用模型；可连续点击回到最初草稿。
 - **继续润色**：成功后按钮变为「继续润色」，以上一次结果为输入继续精炼；历史保留，仍可逐步撤销。
@@ -23,6 +24,12 @@
 - **中英双语**：界面与插件元数据提供中文、英文。
 
 ## 安装
+
+### 从 GitHub Release 安装 0.5.0（包含下一步建议）
+
+`0.5.0` 目前只通过 GitHub 发布。打开 [v0.5.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.5.0)，下载并解压 **Source code (zip)**，然后在 DSH 的 **设置 → 插件 → 添加插件** 中选择解压后的目录并启用。也可以在本地 checkout 后执行 `plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polish")`。
+
+重启 DeepSeek Harness；已有页面刷新后可加载新的客户端半。npm 上的 `0.4.0` 不包含这个功能。
 
 ### 通过 npm 安装（推荐）
 
@@ -90,6 +97,14 @@ plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polis
 
 草稿里含 `@文件` 引用时按钮会禁用：替换草稿会丢失引用芯片，因此宁可不让点，也不静默丢引用。
 
+## 下一步建议（0.5.0，本地规则）
+
+1. 正常完成一轮对话。只有当前会话从运行中变为结束，且窗口在前台、输入框为空、没有引用或附件、没有待处理交互时，才会在约 2 秒后检查建议；打开一个早已结束的旧会话不会触发。
+2. Host 只读取最近一个已提交回合的完整事件。最后一次工具结果失败，或最终回答里有未勾选的 Markdown 待办（`- [ ] ...`）时，才生成一条建议；运行中、报错、中断、未结算的后台任务、需要用户补充信息或授权、代码围栏里的示例待办、疑似凭据都不会生成。
+3. 建议显示在输入框上方，标为「本地规则」并显示依据类别。等待期间它不会改变草稿，也不会发送任何内容。
+4. 点击「采用」后，建议才写入输入框，光标位于末尾，可继续编辑后手动发送；点击「忽略」后同一回合不再提示。开始输入、发送或切到一个尚未结束的轮次时，当前建议会失效。
+5. 可用 `nextStep: false` 关闭。当前版本不调用模型，也不提供「换一个」或长期采纳统计。
+
 ## 模型选择
 
 润色优先使用**当前会话已选中的模型**；没有会话模型时退回 profile 的 `agent-default-model`；两者都没有时提示「当前工作区未配置可用模型」。可以在配置里固定润色专用的 provider/model。
@@ -113,6 +128,7 @@ plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polis
     contextRoundsMax: 20
     maxContextChars: 4000
     maxContextMessageChars: 1200
+    nextStep: true
 ```
 
 | 字段 | 默认值 | 说明 |
@@ -128,6 +144,7 @@ plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polis
 | `contextRoundsMax` | `20` | 前端可选的最大轮数。范围 1–100。 |
 | `maxContextChars` | `4000` | 注入上下文的总字符预算；超出时从最旧消息开始丢弃。范围 500–20000。 |
 | `maxContextMessageChars` | `1200` | 单条上下文消息的字符预算，超出保留头尾并标注截断。范围 100–10000。 |
+| `nextStep` | `true` | 本轮稳定结束后是否运行本地规则并在输入框上方显示建议卡片。设为 `false` 关闭；不调用模型。 |
 
 ## Agent 工具
 
@@ -144,11 +161,11 @@ plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polis
   → 返回 { text, provider, model, meta }（meta 含实际 System Prompt、风格、上下文统计、重试次数）
 ```
 
-另有 `GET api/dsh-prompt-polish/health` 用于自检（版本、限额、固定路由、可用风格、上下文上限）。前端启动时读取限额，用于「超长提前禁用」与上下文轮数选项。
+另有 `GET api/dsh-prompt-polish/health` 用于自检（版本、限额、固定路由、可用风格、上下文上限）。前端启动时读取限额，用于「超长提前禁用」与上下文轮数选项。`GET api/dsh-prompt-polish/next-step?sessionId=...` 用同一套浏览器会话准入返回本地确定性建议；它通过 `sessionQuery.readSession()` 读取完整原始日志，不返回原始工具结果或完整提示词。
 
 ### 隐私
 
-按钮路径不写日志、不落盘、不创建会话事件；草稿正文只作为 `POST /optimize` 的请求体发送给当前 provider。开启上下文时，最近的人类/助手消息也随该请求发送（不含 system/tool/项目内容），不落盘。风格与上下文轮数仅以 `structured|concise|detailed` 和数字存在浏览器 localStorage，不含正文。
+按钮路径不写日志、不落盘、不创建会话事件；草稿正文只作为 `POST /optimize` 的请求体发送给当前 provider。开启上下文时，最近的人类/助手消息也随该请求发送（不含 system/tool/项目内容），不落盘。风格与上下文轮数仅以 `structured|concise|detailed` 和数字存在浏览器 localStorage，不含正文。下一步建议完全在本地推导，不调用模型、不联网、不另存正文；原始事件只在本机 Host 内读取，响应只含建议文本、来源、置信度、依据类别与事件序号。
 
 ## 限制
 
@@ -159,12 +176,13 @@ plugin_manager(action: "install_bundle", target: "/绝对路径/dsh-prompt-polis
 - 三种风格共用同一套保留规则，但「简洁」仍会消除歧义，不保证与原文逐字相同。
 - 撤销最多保留最近 5 步；更早历史不再保留。
 - 上下文只读当前会话的 user/assistant surface；不读取项目文件、工具结果或 system prompt。
+- 下一步建议目前只覆盖「最后一次工具结果失败」和「最终回答中的未勾选待办」两类明确证据；没有证据时不显示，不生成通用续写。它不推断未写入会话的目标、文件改动或用户偏好。
 - 视觉验证依赖实际页面：本仓库测试覆盖 Host 核心、HTTP 路由、客户端动作与槽位注册，不替代浏览器里的肉眼检查。
 
 ## 开发与测试
 
 ```sh
-npm test          # optimizer / routes / context / client 四组测试（56 项）
+npm test          # optimizer / routes / context / client / next-step / config（71 项）
 npm run preflight # 清单、bundle、locale、图标、主题 token 自检
 ```
 
@@ -175,7 +193,8 @@ npm run preflight # 清单、bundle、locale、图标、主题 token 自检
 - `lib/tool.js` — `polish_prompt` 工具
 - `lib/index.js` — 装配、模型路由解析
 - `lib/context.js` — 会话 surface 读取、过滤、头尾截断
-- `lib/client.js` — 浏览器 bundle（按钮 + 风格/上下文 + 多步撤销 + 详情 + 错误条）
+- `lib/next-step.js` — 读取完整原始日志、确定性规则与建议对象
+- `lib/client.js` — 浏览器 bundle（按钮、下一步建议卡片、风格/上下文、多步撤销、详情、错误条）
 - `test/` — Node 测试；`scripts/preflight.mjs` — 分发自检
 
 ## 许可

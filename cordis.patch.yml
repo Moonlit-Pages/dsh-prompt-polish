@@ -28,3 +28,6 @@
         contextRoundsMax: 20
         maxContextChars: 4000
         maxContextMessageChars: 1200
+        # 本轮稳定结束后，在输入框上方给出本地确定性建议；不调用模型、不自动发送。
+        # 设为 false 可关闭。模型生成建议将在后续阶段单独启用。
+        nextStep: true

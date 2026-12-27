@@ -8,10 +8,11 @@ Adds an **AI polish** button on the left of the composer tool row, a three-way s
 - **Cancel** is available while a request runs, with the elapsed time shown.
 - **Details** (ⓘ) show the model, style, input length, context statistics, and the actual System Prompt sent for that request; this stays in browser memory.
 - **No silent overwrite**: if you keep typing while the request is in flight, or edit the draft afterwards, the result is not applied and undo refuses to run. Both cases surface an explicit notice.
+- **Next-step suggestion (0.5.0)**: after a settled turn, the composer stays empty and the window is active for about 2 seconds, one local card may offer a prompt derived from a failed final tool result or an unchecked `- [ ]` task. **Use** fills the editable draft; it never sends and never calls a model.
 
 ## Install
 
-Install from npm:
+`0.5.0` is currently distributed through the [GitHub Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.5.0); download its source archive, unpack it, and add that directory under **Settings → Plugins**. npm latest remains `0.4.0` until a separate npm release:
 
 ```sh
 dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
@@ -40,7 +41,7 @@ For a local checkout, open **Settings → Plugins → Add plugin**, choose this 
 
 ## Configuration
 
-Override the `prompt-polish` row's `config` in the profile `cordis.patch.yml`: `maxInputChars`, `maxOutputTokens`, `timeoutMs`, `temperature`, optional `provider`/`model`, optional `systemPrompt`, and context fields (`contextDefault`, `contextRounds`, `contextRoundsMax`, `maxContextChars`, `maxContextMessageChars`).
+Override the `prompt-polish` row's `config` in the profile `cordis.patch.yml`: `maxInputChars`, `maxOutputTokens`, `timeoutMs`, `temperature`, optional `provider`/`model`, optional `systemPrompt`, context fields (`contextDefault`, `contextRounds`, `contextRoundsMax`, `maxContextChars`, `maxContextMessageChars`), and `nextStep` (default `true`).
 
 ## Limits
 

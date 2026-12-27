@@ -228,6 +228,52 @@ test('optimize answers 499 for a non-timeout abort', async () => {
   assert.equal(res.json().error.code, 'aborted');
 });
 
+test('next-step returns a local suggestion envelope', async () => {
+  const routes = build({
+    nextStep: async ({ sessionId }) => ({
+      suggestion: { sessionId, text: 'Run the failing test again.', source: 'heuristic' },
+      reason: 'ok',
+    }),
+  });
+  const res = makeRes();
+  await routes[2].handler(
+    makeReq({ method: 'GET', url: '/api/dsh-prompt-polish/next-step?sessionId=s1' }),
+    res,
+  );
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.json(), {
+    ok: true,
+    value: {
+      suggestion: { sessionId: 's1', text: 'Run the failing test again.', source: 'heuristic' },
+      reason: 'ok',
+    },
+  });
+});
+
+test('next-step requires a valid session and reports disabled cleanly', async () => {
+  const routes = build({ nextStep: async () => { throw new Error('must not run'); } });
+  const missing = makeRes();
+  await routes[2].handler(makeReq({ method: 'GET', url: '/api/dsh-prompt-polish/next-step' }), missing);
+  assert.equal(missing.statusCode, 400);
+  assert.equal(missing.json().error.code, 'invalid-session');
+  const wrongMethod = makeRes();
+  await routes[2].handler(makeReq({ method: 'POST', url: '/api/dsh-prompt-polish/next-step?sessionId=s1' }), wrongMethod);
+  assert.equal(wrongMethod.statusCode, 405);
+  const disabled = makeRes();
+  const off = build({ config: { ...config, nextStep: false } });
+  await off[2].handler(makeReq({ method: 'GET', url: '/api/dsh-prompt-polish/next-step?sessionId=s1' }), disabled);
+  assert.deepEqual(disabled.json(), { ok: true, value: { suggestion: null, reason: 'disabled' } });
+});
+
+test('next-step failures do not leak their message to the page', async () => {
+  const routes = build({ nextStep: async () => { throw new Error('secret stack detail'); } });
+  const res = makeRes();
+  await routes[2].handler(makeReq({ method: 'GET', url: '/api/dsh-prompt-polish/next-step?sessionId=s1' }), res);
+  assert.equal(res.statusCode, 500);
+  assert.equal(res.json().error.code, 'internal');
+  assert.equal(JSON.stringify(res.json()).includes('secret stack detail'), false);
+});
+
 test('createAuthorize prefers the connection fence and falls back to loopback', () => {
   assert.equal(createAuthorize(() => ({ requestRejection: () => undefined }))(makeReq()), undefined);
   assert.equal(createAuthorize(() => ({ requestRejection: () => 401 }))(makeReq()), 401);

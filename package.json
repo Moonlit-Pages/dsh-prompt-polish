@@ -1,6 +1,6 @@
 {
   "name": "@moonlitpages/dsh-prompt-polish",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Composer toolbar prompt polish: three styles, optional session context, request details, and multi-step undo.",
   "type": "module",
   "license": "MIT",
@@ -50,7 +50,7 @@
     "market/plugins.txt"
   ],
   "scripts": {
-    "test": "node --test test/optimizer.test.mjs test/routes.test.mjs test/context.test.mjs test/client.test.mjs",
+    "test": "node --test test/optimizer.test.mjs test/routes.test.mjs test/context.test.mjs test/client.test.mjs test/next-step.test.mjs test/config.test.mjs",
     "preflight": "node scripts/preflight.mjs",
     "prepack": "node scripts/preflight.mjs"
   },

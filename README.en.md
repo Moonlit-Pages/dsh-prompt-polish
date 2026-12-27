@@ -6,9 +6,10 @@
 
 Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Harness. It offers three styles, optional session context, request details, multi-step undo, and continued polishing. The result is written back to the composer for your review and is **never sent automatically**.
 
-> Current version: `0.4.0`. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 56 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
+> Current GitHub Release: `0.5.0`; npm latest remains `0.4.0` until a separate npm release. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 71 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
 
 - **AI Polish** sends the current draft to the Host, rewrites it into a clearer, structured, actionable prompt using the model configured for the current session/workspace, then writes it back to the composer. It does not send the draft.
+- **Next-step suggestion (0.5.0, local rules)**: after a turn settles, the composer is empty and the window is active for about 2 seconds, one suggestion card may appear above the composer. It is derived only from a failed final tool result or an unchecked `- [ ]` task in the final reply. **Use** fills an editable draft; it never sends and never calls a model.
 - **Three styles**: `Structured` (numbered requirements and output shape), `Concise` (shortest unambiguous version), and `Detailed` (scope, constraints, edge cases, acceptance criteria). Your choice is remembered; only the style name is stored, never the draft text.
 - **Multi-step undo**: every successful polish records one step (up to 5). Each **Undo** click moves back one step without another model call, and you can return to the original draft.
 - **Polish again**: after a successful polish the main button becomes **Polish again**, continuing from the previous result while preserving the undo history.
@@ -23,6 +24,12 @@ Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Ha
 - **English and Chinese**: the interface and plugin metadata are available in both languages.
 
 ## Installation
+
+### Install 0.5.0 from the GitHub Release
+
+`0.5.0` is currently distributed through GitHub. Open the [v0.5.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.5.0), download and unpack **Source code (zip)**, then choose the unpacked directory in DSH under **Settings → Plugins → Add plugin** and enable it. From a local checkout, `plugin_manager(action: "install_bundle", target: "/absolute/path/dsh-prompt-polish")` is the equivalent.
+
+Restart DeepSeek Harness; an existing page can load the new client half after a refresh. npm `0.4.0` does not include this feature.
 
 ### Install from npm (recommended)
 
@@ -90,6 +97,14 @@ It takes effect in new sessions after installation; refresh an existing page onc
 
 The button is disabled when the draft contains an `@file` reference: replacing the draft would drop the reference chips, so the plugin refuses rather than losing them silently.
 
+## Next-step suggestion (0.5.0, local rules)
+
+1. Complete a normal turn. Only after the current session changes from running to idle, with the window active, an empty composer, no references or attachments, and no pending interaction, does it check after about 2 seconds. Opening an old, already-idle session does not trigger it.
+2. The Host reads the complete raw event log of the latest committed turn. A suggestion is produced only for a failed final tool result or an unchecked Markdown task (`- [ ] ...`) in the final reply. Running, errored or aborted turns, unsettled background jobs, replies asking for missing information or authorization, task examples inside code fences, and secret-shaped items are suppressed.
+3. The card appears above the composer, labels itself as a local rule and shows the evidence kind. While waiting, it neither changes the draft nor sends anything.
+4. Clicking **Use** writes the suggestion into the composer for editing before a manual send. **Dismiss** consumes the suggestion for that turn. Typing, sending, or moving to a still-running turn invalidates it.
+5. Set `nextStep: false` to disable it. This version does not call a model and has no shuffle or long-term adoption analytics.
+
 ## Model selection
 
 Polishing prefers the **model selected for the current session**. If there is no session model, it falls back to the profile's `agent-default-model`; if neither exists, it reports that no model is configured for the current workspace. You can pin a dedicated provider/model in the configuration.
@@ -113,6 +128,7 @@ Override the `config` of the `id: prompt-polish` entry in the profile's `cordis.
     contextRoundsMax: 20
     maxContextChars: 4000
     maxContextMessageChars: 1200
+    nextStep: true
 ```
 
 | Field | Default | Meaning |
@@ -128,6 +144,7 @@ Override the `config` of the `id: prompt-polish` entry in the profile's `cordis.
 | `contextRoundsMax` | `20` | Maximum number of turns selectable in the UI. Range: 1–100. |
 | `maxContextChars` | `4000` | Total character budget for injected context; the oldest messages are dropped first. Range: 500–20000. |
 | `maxContextMessageChars` | `1200` | Character budget per context message. Longer messages keep their beginning and end with a truncation marker. Range: 100–10000. |
+| `nextStep` | `true` | Whether to run local rules after a settled turn and show the suggestion card above the composer. Set to `false` to disable. No model call is made. |
 
 ## Agent tool
 
@@ -144,11 +161,11 @@ Browser button
   → returns { text, provider, model, meta } (meta contains actual System Prompt, style, context stats, retry count)
 ```
 
-`GET api/dsh-prompt-polish/health` is available for self-checking (version, limits, pinned route, available styles, and context limits). On startup the client reads the limits to disable over-length drafts early and populate the context-turn choices.
+`GET api/dsh-prompt-polish/health` is available for self-checking (version, limits, pinned route, available styles, and context limits). On startup the client reads the limits to disable over-length drafts early and populate the context-turn choices. `GET api/dsh-prompt-polish/next-step?sessionId=...` uses the same browser-session admission and returns a local deterministic suggestion. It reads the complete raw log through `sessionQuery.readSession()` and never returns raw tool output or the full prompt.
 
 ### Privacy
 
-The button path does not write logs, persist text, or create session events. Draft text is sent only as the `POST /optimize` request body to the currently selected provider. When context is enabled, recent human/assistant messages are sent with the same request (no system, tool, or project content) and are not persisted. Style and context-turn choices are stored in browser localStorage only as `structured|concise|detailed` and numbers, with no draft text.
+The button path does not write logs, persist text, or create session events. Draft text is sent only as the `POST /optimize` request body to the currently selected provider. When context is enabled, recent human/assistant messages are sent with the same request (no system, tool, or project content) and are not persisted. Style and context-turn choices are stored in browser localStorage only as `structured|concise|detailed` and numbers, with no draft text. Next-step suggestions are derived entirely locally: no model, network request, or additional copy of the text is stored. The raw events are read only inside the local Host; its response contains just the suggestion text, source, confidence, evidence kind and event sequence.
 
 ## Limitations
 
@@ -159,12 +176,13 @@ The button path does not write logs, persist text, or create session events. Dra
 - All three styles share the same preservation rules. `Concise` still removes ambiguity and is not guaranteed to be word-for-word identical to the original.
 - Undo keeps up to the most recent 5 steps; older history is discarded.
 - Context reads only the current session's user/assistant surface. It does not read project files, tool results, or the system prompt.
+- Next-step suggestions currently cover only two explicit evidence classes: a failed final tool result and an unchecked task in the final reply. Without evidence no card is shown and no generic continuation is invented. Goals, file edits, and user preferences not present in the session are not inferred.
 - Visual verification depends on the real page. The tests cover Host core behavior, HTTP routes, client actions, and slot registration; they do not replace visual inspection in a browser.
 
 ## Development and testing
 
 ```sh
-npm test          # four groups: optimizer / routes / context / client (56 tests)
+npm test          # optimizer / routes / context / client / next-step / config (71 tests)
 npm run preflight # manifest, bundle, locale, icon, and theme-token checks
 ```
 
@@ -175,7 +193,8 @@ Layout:
 - `lib/tool.js` — the `polish_prompt` tool
 - `lib/index.js` — assembly and model-route resolution
 - `lib/context.js` — session surface reading, filtering, and head/tail truncation
-- `lib/client.js` — browser bundle (button, style/context selectors, multi-step undo, request details, error strip)
+- `lib/next-step.js` — complete raw-log reading and deterministic suggestion rules
+- `lib/client.js` — browser bundle (buttons, next-step card, undo, details, error strip)
 - `test/` — Node tests; `scripts/preflight.mjs` — distribution preflight
 
 ## License

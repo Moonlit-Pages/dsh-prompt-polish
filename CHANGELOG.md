@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 — 2026-12-28
+
+- Added the opt-out local `nextStep` card. After an observed turn changes from running to idle, the composer stays empty and the window stays active for 2 seconds, the Host may offer one suggestion derived from a failed final tool result or an unchecked Markdown task in the final reply. No model is called and nothing is sent automatically. Clicking **Use** fills the editable Host draft without sending it.
+- Added `GET api/dsh-prompt-polish/next-step`, gated by the same browser-session check as the polish route. It reads the latest committed turn, rejects running/aborted turns, pending background jobs, replies that ask the user for input, and secret-shaped checklist items.
+- Existing draft protection is reused for accepting a suggestion: the current editor revision must equal the revision captured when the suggestion arrived, and the live draft must still be empty.
+- Fixed the Host evidence reader to use `sessionQuery.readSession()` (full raw log), because `listEvents()` returns metadata without event payloads. Verified end-to-end in the running DSH desktop app: the card appeared after a turn ended, stayed unsent, and Use filled the composer without adding a turn.
+- Added next-step/config tests and updated the client registration test; the suite now has 71 tests. Published to GitHub as a source release; npm publication remains at 0.4.0 until the npm release is prepared separately.
+
 ## 0.4.0 — 2026-12-27
 
 - Verified against DeepSeek Harness `0.4.0-rc.1` and widened `engines.dsh` to `^0.4.0-rc.1` (the 0.4 line).

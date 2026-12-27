@@ -37,7 +37,7 @@ function loadBundle() {
 }
 
 const { entry, plugin } = loadBundle();
-const { createStore, createController, canOptimize, canUndo, stateFor } = plugin.__test;
+const { createStore, createController, canOptimize, canUndo, canRequestNextStep, stateFor } = plugin.__test;
 
 function jsonResponse(payload, { ok = true, status = 200 } = {}) {
   return { ok, status, json: async () => payload };
@@ -49,7 +49,7 @@ test('the bundle id equals the package name and exposes its two services', () =>
   assert.equal(typeof plugin.apply, 'function');
 });
 
-test('apply registers the toolbar buttons and the status strip', () => {
+test('apply registers the toolbar, status strip, and next-step card', () => {
   const registrations = [];
   let effects = 0;
   const ctx = {
@@ -74,15 +74,43 @@ test('apply registers the toolbar buttons and the status strip', () => {
   plugin.apply(ctx);
 
   assert.equal(effects, 3);
-  assert.equal(registrations.length, 2);
+  assert.equal(registrations.length, 3);
   assert.deepEqual(registrations.map((r) => r.options.name), [
     'conversation.input.left',
     'conversation.input.dock',
+    'conversation.input.dock',
   ]);
-  assert.deepEqual(registrations.map((r) => r.options.id), ['prompt-polish', 'prompt-polish-status']);
+  assert.deepEqual(registrations.map((r) => r.options.id), [
+    'prompt-polish',
+    'prompt-polish-status',
+    'prompt-polish-next-step',
+  ]);
   for (const registration of registrations) {
     assert.equal(typeof registration.component, 'function');
   }
+});
+
+test('a next-step request needs a quiet, empty, writable composer', () => {
+  const base = {
+    phase: 'plain',
+    draft: '',
+    occurrences: 0,
+    attachments: 0,
+    running: false,
+    waitingForUser: false,
+    focused: true,
+    visible: true,
+    canApply: true,
+  };
+  assert.equal(canRequestNextStep(base), true);
+  assert.equal(canRequestNextStep({ ...base, draft: 'typing' }), false);
+  assert.equal(canRequestNextStep({ ...base, running: true }), false);
+  assert.equal(canRequestNextStep({ ...base, waitingForUser: true }), false);
+  assert.equal(canRequestNextStep({ ...base, occurrences: 1 }), false);
+  assert.equal(canRequestNextStep({ ...base, attachments: 1 }), false);
+  assert.equal(canRequestNextStep({ ...base, phase: 'sending' }), false);
+  assert.equal(canRequestNextStep({ ...base, focused: false }), false);
+  assert.equal(canRequestNextStep({ ...base, canApply: false }), false);
 });
 
 test('optimize replaces the draft and undo restores it exactly', async () => {
