@@ -32,6 +32,17 @@ dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
 
 Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.4.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
 
+> **Always include the exact version, especially within 24 hours of a release.** pnpm 11 enables `minimumReleaseAge` by default. An unpinned install that names only the package may select the older `0.3.2` release (which supports only DSH 0.3) because `0.4.0` is too new, and fail with "`@moonlitpages/dsh-prompt-polish@0.3.2` is incompatible with DSH 0.4.0-rc.1". The Install button under Discover passes the exact version and does not take this unpinned fallback path.
+>
+> If you already see that error, uninstall the incompatible `0.3.2` under **Settings → Plugins** if it is still listed, then use the exact-version command above or install `0.4.0` from Discover. An exact-version install adds the release to the profile's `minimumReleaseAgeExclude`. If the profile explicitly sets `minimumReleaseAgeStrict: true` and reports `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, add this to that profile's `pnpm-workspace.yaml` first:
+>
+> ```yaml
+> minimumReleaseAgeExclude:
+>   - '@moonlitpages/dsh-prompt-polish@0.4.0'
+> ```
+>
+> Then retry. Do not grant a DSH version exemption to `0.3.2` as a workaround.
+
 ### Install from Discover
 
 1. Open **Settings → Plugins** and enable **Custom plugin index** under **Experimental plugins**.

@@ -32,6 +32,17 @@ dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
 
 安装后重启 DeepSeek Harness；已有页面刷新一次即可加载客户端部分。`npm view @moonlitpages/dsh-prompt-polish version` 应返回 `0.4.0`；`npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` 也应指向当前稳定版。npm 包的所有者与维护者为 `moonlitpages`（显示名 **Moonlit Pages**）。
 
+> **必须写完整版本号，尤其在发布后 24 小时内。** pnpm 11 默认启用 `minimumReleaseAge`；只写包名、不锁版本的安装可能选中超过 24 小时的旧版 `0.3.2`（只兼容 DSH 0.3），从而报「`@moonlitpages/dsh-prompt-polish@0.3.2` 与 DSH 0.4.0-rc.1 不兼容」。「发现」里的安装按钮会带上精确版本，不走这条未锁版本的回退路径。
+>
+> 若已遇到该报错：先在 **设置 → 插件** 卸载不兼容的 `0.3.2`（若仍在列表中），再使用上面的精确版本命令，或在「发现」中确认版本为 `0.4.0` 后安装。用精确版本安装时 pnpm 会把该版本写入 profile 的 `minimumReleaseAgeExclude`。若 profile 显式启用了 `minimumReleaseAgeStrict: true` 并报 `ERR_PNPM_NO_MATURE_MATCHING_VERSION`，请先在该 profile 的 `pnpm-workspace.yaml` 中加入：
+>
+> ```yaml
+> minimumReleaseAgeExclude:
+>   - '@moonlitpages/dsh-prompt-polish@0.4.0'
+> ```
+>
+> 然后重试。不要给 `0.3.2` 授予 DSH 版本豁免来绕过兼容检查。
+
 ### 通过「发现」安装
 
 1. 打开 **设置 → 插件**，在**实验性插件**中启用**自定义插件索引**。

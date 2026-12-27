@@ -21,6 +21,8 @@ npm 包 `@moonlitpages/dsh-prompt-polish` 是独立的新包，也是规范分�
 
    发布后 `version` 与 `dist-tags.latest` 必须都是新版本。如果某个新版本有问题，使用 `npm deprecate` 标记它；不要操作无 scope 的同名旧包。
 
+   发布后 24 小时内 pnpm 11 的 `minimumReleaseAge` 仍在生效：用户若只写包名而不写版本，pnpm 会回退到较旧的成熟版本。因此文档、市场说明和排障步骤必须始终给出 `@X.Y.Z` 精确版本，不能建议用户省略版本号。旧版本与当前 DSH 不兼容时，用 `npm deprecate @moonlitpages/dsh-prompt-polish@OLD --otp <code>` 标记（需要维护者的一次性验证码）；官方生成器会跳过已弃用版本。不要把 DSH 版本豁免当作修复。
+
 4. 在版本提交上创建 GitHub Release 和 `vX.Y.Z` tag，例如：
 
    ```sh
@@ -39,7 +41,7 @@ npm 包 `@moonlitpages/dsh-prompt-polish` 是独立的新包，也是规范分�
      --description "Prompt polish for DeepSeek Harness"
    ```
 
-   需要 `GITHUB_TOKEN` 时才采集 star 数；基本索引不依赖该指标。生成器只读取包，不安装或执行它，而且会在写出前用 `@deepseek-ai/dsh-plugin-market-index` 校验结果。非零退出码不能发布。
+   需要 `GITHUB_TOKEN` 时才采集 star 数；基本索引不依赖该指标。生成器只读取包，不安装或执行它，而且会在写出前用 `@deepseek-ai/dsh-plugin-market-index` 校验结果。非零退出码不能发布。生成器会列出 npm 上所有未弃用的兼容与不兼容版本；要停止展示旧版，先在 npm 上弃用它，不要手改 `docs/index.json` 隐藏版本。
 6. 检查 `docs/index.json` 中最新版本的 `version`、`publishTimestamp`、`source.type`（应为 `npm`）、`source.registry`（若列出）、`engines.dsh` 和展示字段，然后单独提交：
 
    ```sh
@@ -47,6 +49,7 @@ npm 包 `@moonlitpages/dsh-prompt-polish` 是独立的新包，也是规范分�
    git commit -m "chore: publish vX.Y.Z market index"
    git push origin main
    ```
+7. 发布后验证：在一个全新 profile 中使用精确版本安装（例如 `dsh plugin --profile verify add @moonlitpages/dsh-prompt-polish@0.4.0`），确认安装的是 `0.4.0` 且兼容；发布当天不要用省略版本号的安装来验证新版本，因为 pnpm 的 `minimumReleaseAge` 会回退到旧版。
 
 ## 所有权与独立性
 
