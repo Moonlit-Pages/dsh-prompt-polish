@@ -8,14 +8,14 @@ Adds an **AI polish** button on the left of the composer tool row, a three-way s
 - **Cancel** is available while a request runs, with the elapsed time shown.
 - **Details** (ⓘ) show the model, style, input length, context statistics, and the actual System Prompt sent for that request; this stays in browser memory.
 - **No silent overwrite**: if you keep typing while the request is in flight, or edit the draft afterwards, the result is not applied and undo refuses to run. Both cases surface an explicit notice.
-- **Next-step suggestion (0.6.0)**: after a settled turn, the composer stays empty and the window is active for about 2 seconds, one card may offer a prompt. Local rules handle a failed final tool result and an unchecked `- [ ]` task; the optional, default-off `nextStepModel` can add a grounded suggestion for ordinary conversations. **Use** fills the editable draft; it never sends.
+- **Next-step suggestion (0.8.0)**: after a settled turn, the composer stays empty and the window is active for about 2 seconds, one card may offer a prompt. Local rules handle a failed final tool result and an unchecked `- [ ]` task; the optional, default-off `nextStepModel` can add a grounded suggestion for ordinary conversations. Model suggestions can be refreshed once per turn. Local timestamp-only feedback adds dismissal cooldown, low-adoption slowdown, and a pause on model calls when model suggestions are never adopted. **Use** fills the editable draft; it never sends.
 
 ## Install
 
-`0.6.0` is available from npm (`latest`) and from the [GitHub Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.6.0). Install from npm:
+`0.8.0` is available from npm (`latest`) and from the [GitHub Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0). Install from npm:
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.6.0
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.8.0
 ```
 
 Or open **Settings → Plugins**, enable **Custom plugin index** under experimental plugins, then open **Discover → Add index source** and enter:

@@ -6,10 +6,10 @@
 
 Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Harness. It offers three styles, optional session context, request details, multi-step undo, and continued polishing. The result is written back to the composer for your review and is **never sent automatically**.
 
-> Current GitHub Release and npm latest are both `0.6.0`. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 77 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
+> Current GitHub Release and npm latest are both `0.8.0`. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 79 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
 
 - **AI Polish** sends the current draft to the Host, rewrites it into a clearer, structured, actionable prompt using the model configured for the current session/workspace, then writes it back to the composer. It does not send the draft.
-- **Next-step suggestion (0.6.0, local rules + optional model)**: after a turn settles, the composer is empty and the window is active for about 2 seconds, one suggestion card may appear above the composer. Local rules handle a failed final tool result and an unchecked `- [ ]` task first; with the optional `nextStepModel` enabled, ordinary discussions can also get one grounded suggestion from an evidence pack. **Use** fills an editable draft; it never sends.
+- **Next-step suggestion (0.8.0, local rules + optional model + local personalization)**: after a turn settles, the composer is empty and the window is active for about 2 seconds, one suggestion card may appear above the composer. Model suggestions offer **Try another** once per turn; repeated dismissals trigger a cooldown, low adoption slows the cadence, and a model path with no adoptions pauses its model calls. **Use** fills an editable draft; it never sends.
 - **Three styles**: `Structured` (numbered requirements and output shape), `Concise` (shortest unambiguous version), and `Detailed` (scope, constraints, edge cases, acceptance criteria). Your choice is remembered; only the style name is stored, never the draft text.
 - **Multi-step undo**: every successful polish records one step (up to 5). Each **Undo** click moves back one step without another model call, and you can return to the original draft.
 - **Polish again**: after a successful polish the main button becomes **Polish again**, continuing from the previous result while preserving the undo history.
@@ -25,27 +25,27 @@ Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Ha
 
 ## Installation
 
-### Install 0.6.0 from the GitHub Release
+### Install 0.8.0 from the GitHub Release
 
-`0.6.0` is distributed through npm and GitHub. Open the [v0.6.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.6.0), download and unpack **Source code (zip)**, then choose the unpacked directory in DSH under **Settings → Plugins → Add plugin** and enable it. From a local checkout, `plugin_manager(action: "install_bundle", target: "/absolute/path/dsh-prompt-polish")` is the equivalent.
+`0.8.0` is distributed through npm and GitHub. Open the [v0.8.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0), download and unpack **Source code (zip)**, then choose the unpacked directory in DSH under **Settings → Plugins → Add plugin** and enable it. From a local checkout, `plugin_manager(action: "install_bundle", target: "/absolute/path/dsh-prompt-polish")` is the equivalent.
 
 Restart DeepSeek Harness; an existing page can load the new client half after a refresh.
 
 ### Install from npm (recommended)
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.6.0
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.8.0
 ```
 
-Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.6.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
+Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.8.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
 
 > **Always include the exact version, especially within 24 hours of a release.** pnpm 11 enables `minimumReleaseAge` by default. An unpinned install that names only the package may temporarily fall back to an older version. The Install button under Discover passes the exact version and does not take this unpinned fallback path.
 >
-> If a version fallback or compatibility error occurs, uninstall the incompatible or older version under **Settings → Plugins**, then use the exact-version command above or install `0.6.0` from Discover. An exact-version install adds the release to the profile's `minimumReleaseAgeExclude`. If the profile explicitly sets `minimumReleaseAgeStrict: true` and reports `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, add this to that profile's `pnpm-workspace.yaml` first:
+> If a version fallback or compatibility error occurs, uninstall the incompatible or older version under **Settings → Plugins**, then use the exact-version command above or install `0.8.0` from Discover. An exact-version install adds the release to the profile's `minimumReleaseAgeExclude`. If the profile explicitly sets `minimumReleaseAgeStrict: true` and reports `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, add this to that profile's `pnpm-workspace.yaml` first:
 >
 > ```yaml
 > minimumReleaseAgeExclude:
->   - '@moonlitpages/dsh-prompt-polish@0.6.0'
+>   - '@moonlitpages/dsh-prompt-polish@0.8.0'
 > ```
 >
 > Then retry. Do not grant a DSH version exemption to `0.3.2` as a workaround.
@@ -59,7 +59,7 @@ Restart DeepSeek Harness after installation; on an existing page, a single refre
    https://moonlit-pages.github.io/dsh-prompt-polish/index.json
    ```
 
-3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.6.0` or a newer stable version, then install and enable it.
+3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.8.0` or a newer stable version, then install and enable it.
 4. Refresh the page. The **AI Polish** button and style selector appear on the left of the composer tool row.
 
 This index is self-hosted by the repository and is not an official DeepSeek index. DSH validates index format and version compatibility; the descriptions in the index are publisher-provided. The repository generates the index from npm-published versions with the official reference generator. The source list is in [`market/plugins.txt`](market/plugins.txt) and the maintainer procedure is in [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
@@ -97,14 +97,16 @@ It takes effect in new sessions after installation; refresh an existing page onc
 
 The button is disabled when the draft contains an `@file` reference: replacing the draft would drop the reference chips, so the plugin refuses rather than losing them silently.
 
-## Next-step suggestion (0.6.0)
+## Next-step suggestion (0.8.0)
 
 1. Complete a normal turn. Only after the current session changes from running to idle, with the window active, an empty composer, no references or attachments, and no pending interaction, does it check after about 2 seconds. Opening an old, already-idle session does not trigger it.
 2. The Host reads the complete raw event log of the latest committed turn. Local rules first handle a failed final tool result or an unchecked Markdown task (`- [ ] ...`) in the final reply. Running, errored or aborted turns, unsettled background jobs, replies asking for missing information or authorization, task examples inside code fences, and secret-shaped items are suppressed.
 3. The optional model path is **off by default**. Set `nextStepModel: true` to send a bounded, redacted evidence pack (recent user/assistant messages, goal state, open todos, tool outcome summaries, edit target paths) to the configured session/workspace provider when local rules find nothing. That call is billed. The model must return strict JSON citing existing evidence ids; unknown ids, invented paths/commands/URLs/numbers, secret-shaped output, invalid JSON, missing evidence, and timeouts are rejected with no card.
 4. The card appears above the composer, labels itself as a local rule or model suggestion and shows the evidence kind. While waiting, it neither changes the draft nor sends anything.
 5. Clicking **Use** writes the suggestion into the composer for editing before a manual send. **Dismiss** consumes the suggestion for that turn. Typing, sending, or moving to a still-running turn invalidates it.
-6. Set `nextStep: false` to disable all suggestions. This version has no shuffle or long-term adoption analytics.
+6. Model suggestions offer **Try another** once per turn; local rules stay deterministic. Two dismissals within ten minutes pause suggestions for ten minutes. With at least ten impressions and under 10% adoption in the seven-day window, suggestions slow to at most one per six hours. With at least eight model impressions and no model adoption, the browser asks for local-only suggestions until those local events age out.
+7. Local feedback stores only action names and timestamps, never suggestion text, drafts, or session identifiers. Clearing site storage resets these preferences.
+8. Set `nextStep: false` to disable all suggestions.
 
 ## Model selection
 
@@ -174,7 +176,7 @@ Browser button
 
 ### Privacy
 
-The button path does not write logs, persist text, or create session events. Draft text is sent only as the `POST /optimize` request body to the currently selected provider. When context is enabled, recent human/assistant messages are sent with the same request (no system, tool, or project content) and are not persisted. Style and context-turn choices are stored in browser localStorage only as `structured|concise|detailed` and numbers, with no draft text. Local next-step rules run entirely on the machine without a model, network request, or additional copy of the text. With `nextStepModel` enabled, the Host sends a redacted, bounded evidence summary to the selected provider, never hidden reasoning, raw tool output, full files, or secret-shaped values, and does not persist the suggestion text. The response contains only the suggestion text, source, confidence, evidence ids/kind, and event sequence.
+The button path does not write logs, persist text, or create session events. Draft text is sent only as the `POST /optimize` request body to the currently selected provider. When context is enabled, recent human/assistant messages are sent with the same request (no system, tool, or project content) and are not persisted. Style and context-turn choices are stored in browser localStorage only as `structured|concise|detailed` and numbers, with no draft text. Local next-step rules run entirely on the machine without a model, network request, or additional copy of the text. With `nextStepModel` enabled, the Host sends a redacted, bounded evidence summary to the selected provider, never hidden reasoning, raw tool output, full files, or secret-shaped values, and does not persist the suggestion text. The response contains only the suggestion text, source, confidence, evidence ids/kind, and event sequence. The 0.7/0.8 local feedback stores only action names such as `shown`, `accepted`, `dismissed`, and `refresh` plus timestamps in browser localStorage, never the text.
 
 ## Limitations
 
@@ -191,7 +193,7 @@ The button path does not write logs, persist text, or create session events. Dra
 ## Development and testing
 
 ```sh
-npm test          # optimizer / routes / context / client / next-step / next-step-model / config (77 tests)
+npm test          # optimizer / routes / context / client / next-step / next-step-model / config (79 tests)
 npm run preflight # manifest, bundle, locale, icon, and theme-token checks
 ```
 

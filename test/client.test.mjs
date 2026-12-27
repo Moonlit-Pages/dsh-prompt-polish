@@ -37,7 +37,10 @@ function loadBundle() {
 }
 
 const { entry, plugin } = loadBundle();
-const { createStore, createController, canOptimize, canUndo, canRequestNextStep, stateFor } = plugin.__test;
+const {
+  createStore, createController, canOptimize, canUndo, canRequestNextStep,
+  nextStepPolicy, pruneNextFeedback, stateFor,
+} = plugin.__test;
 
 function jsonResponse(payload, { ok = true, status = 200 } = {}) {
   return { ok, status, json: async () => payload };
@@ -111,6 +114,54 @@ test('a next-step request needs a quiet, empty, writable composer', () => {
   assert.equal(canRequestNextStep({ ...base, phase: 'sending' }), false);
   assert.equal(canRequestNextStep({ ...base, focused: false }), false);
   assert.equal(canRequestNextStep({ ...base, canApply: false }), false);
+});
+
+test('next-step feedback policy is local, time-bounded, and never stores text', () => {
+  const now = 2_000_000_000;
+  const pruned = pruneNextFeedback([
+    { t: now, k: 'shown', text: 'must not be kept' },
+    { t: now - 8 * 24 * 60 * 60 * 1000, k: 'shown' },
+    { t: now, k: 'not-a-kind' },
+  ], now);
+  assert.equal(pruned.length, 1);
+  assert.equal(pruned[0].t, now);
+  assert.equal(pruned[0].k, 'shown');
+  assert.equal('text' in pruned[0], false);
+
+  const dismissed = nextStepPolicy([
+    { t: now - 1000, k: 'dismissed' },
+    { t: now - 2000, k: 'dismissed' },
+  ], now);
+  assert.equal(dismissed.suppressUntil, now - 1000 + 10 * 60 * 1000);
+  assert.equal(dismissed.modelPaused, false);
+
+  const quiet = nextStepPolicy(
+    Array.from({ length: 10 }, (_, index) => ({ t: now - index * 1000, k: 'shown' })),
+    now,
+  );
+  assert.equal(quiet.quietMode, true);
+  assert.equal(quiet.suppressUntil, now + 6 * 60 * 60 * 1000);
+  assert.equal(quiet.shown, 10);
+  assert.equal(quiet.accepted, 0);
+
+  const healthy = nextStepPolicy([
+    ...Array.from({ length: 10 }, (_, index) => ({ t: now - index * 1000, k: 'shown' })),
+    { t: now - 500, k: 'accepted' },
+    { t: now - 400, k: 'accepted' },
+  ], now);
+  assert.equal(healthy.quietMode, false);
+  assert.equal(healthy.accepted, 2);
+
+  const paused = nextStepPolicy(
+    Array.from({ length: 8 }, (_, index) => ({ t: now - index * 1000, k: 'modelShown' })),
+    now,
+  );
+  assert.equal(paused.modelPaused, true);
+  const used = nextStepPolicy([
+    ...Array.from({ length: 8 }, (_, index) => ({ t: now - index * 1000, k: 'modelShown' })),
+    { t: now, k: 'modelAccepted' },
+  ], now);
+  assert.equal(used.modelPaused, false);
 });
 
 test('optimize replaces the draft and undo restores it exactly', async () => {

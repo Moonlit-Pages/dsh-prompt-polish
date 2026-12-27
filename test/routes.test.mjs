@@ -274,6 +274,23 @@ test('next-step failures do not leak their message to the page', async () => {
   assert.equal(JSON.stringify(res.json()).includes('secret stack detail'), false);
 });
 
+test('next-step forwards the one-shot refresh and local-only model flags', async () => {
+  const seen = [];
+  const routes = build({
+    nextStep: async (request) => {
+      seen.push(request);
+      return { suggestion: null, reason: 'test' };
+    },
+  });
+  const res = makeRes();
+  await routes[2].handler(
+    makeReq({ method: 'GET', url: '/api/dsh-prompt-polish/next-step?sessionId=s1&refresh=1&model=0' }),
+    res,
+  );
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(seen, [{ sessionId: 's1', refresh: true, allowModel: false }]);
+});
+
 test('createAuthorize prefers the connection fence and falls back to loopback', () => {
   assert.equal(createAuthorize(() => ({ requestRejection: () => undefined }))(makeReq()), undefined);
   assert.equal(createAuthorize(() => ({ requestRejection: () => 401 }))(makeReq()), 401);

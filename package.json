@@ -1,6 +1,6 @@
 {
   "name": "@moonlitpages/dsh-prompt-polish",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "description": "Composer toolbar prompt polish: three styles, optional session context, request details, and multi-step undo.",
   "type": "module",
   "license": "MIT",

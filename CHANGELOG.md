@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 — 2026-12-28
+
+### 0.7 interaction and trust
+
+- Added **Try another** for model suggestions, limited to one refresh per turn. The refresh calls the model again with a prompt to avoid the obvious continuation; heuristic suggestions stay deterministic. A failed or duplicate refresh restores the card without another attempt.
+- Dismissing two suggestions within ten minutes now pauses new suggestions for ten minutes. Dismissals and adoptions are stored only as timestamped action counters, never as text, drafts, or session ids.
+- Added a local feedback channel for shown, accepted, dismissed, refresh, model-shown, and model-accepted events. It is capped at 300 sanitized events in a rolling seven-day window.
+
+### 0.8 local personalization
+
+- When at least ten suggestions were shown in the seven-day window with under 10% adoption, suggestions slow to at most one every six hours.
+- When at least eight model suggestions were shown with no model adoption, the browser requests local-only suggestions for up to seven days (`model=0`), so no further model calls are made until the local window ages out.
+- Both adaptations are client-local and reset naturally when the seven-day events age out. Clearing site storage also resets them.
+- Updated the host route to forward `refresh=1` and `model=0`, with local rules still taking priority and all 0.6 evidence validation unchanged.
+- Added feedback-policy, refresh-flag, and refreshed-prompt tests. The suite now has 79 tests. Verified in the live DSH desktop app that a model card exposes Try another, the refresh returns another candidate, and the refreshed card no longer offers the button.
+
 ## 0.6.0 — 2026-12-28
 
 - Added the opt-in `nextStepModel` path. Deterministic rules still win; only a completed, non-questioning turn with no local evidence and enough substantive context calls the configured session/default model.

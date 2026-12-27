@@ -118,13 +118,16 @@ test('validation requires known evidence and rejects invented concrete details',
 
 function fakeLlm(payload) {
   const calls = [];
+  const streams = [];
   return {
     calls,
+    streams,
     async prepareCall(options, signal) {
       calls.push({ options, signal });
       return {
         config: {},
-        stream: async function* () {
+        stream: async function* (options) {
+          streams.push(options);
           yield { type: 'text-delta', text: typeof payload === 'string' ? payload : JSON.stringify(payload) };
           yield { type: 'finish', reason: { kind: 'stop' } };
         },
@@ -158,6 +161,15 @@ test('model path runs only after local rules find no evidence and returns a vali
   assert.deepEqual(result.suggestion.evidence[0], { kind: 'model', ids: ['E1'] });
   assert.equal(llm.calls.length, 1);
   assert.equal(llm.calls[0].options.maxTokens, 260);
+  await modelNextStep({
+    events: ordinaryEvents(),
+    sessionId: 's1',
+    llm,
+    route: { provider: 'p', model: 'm' },
+    config: modelConfig(),
+    refresh: true,
+  });
+  assert.match(llm.streams[1].system, /REFRESH:/);
 
   const heuristicEvents = ordinaryEvents('Still open:\n- [ ] Add the missing test');
   const second = fakeLlm({ suggestion: 'should not be used', evidenceIds: ['E1'], confidence: 0.5 });
