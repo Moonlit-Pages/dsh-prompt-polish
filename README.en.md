@@ -6,7 +6,7 @@
 
 Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Harness. It offers three styles, optional session context, request details, multi-step undo, and continued polishing. The result is written back to the composer for your review and is **never sent automatically**.
 
-> Current GitHub Release is `0.8.0`; npm latest remains `0.6.0`, because publishing `0.8.0` needs the maintainer to enter a one-time password locally. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 79 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
+> Current GitHub Release and npm latest are both `0.8.0`. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 79 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
 
 - **AI Polish** sends the current draft to the Host, rewrites it into a clearer, structured, actionable prompt using the model configured for the current session/workspace, then writes it back to the composer. It does not send the draft.
 - **Next-step suggestion (0.8.0, local rules + optional model + local personalization)**: after a turn settles, the composer is empty and the window is active for about 2 seconds, one suggestion card may appear above the composer. Model suggestions offer **Try another** once per turn; repeated dismissals trigger a cooldown, low adoption slows the cadence, and a model path with no adoptions pauses its model calls. **Use** fills an editable draft; it never sends.
@@ -27,25 +27,25 @@ Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Ha
 
 ### Install 0.8.0 from the GitHub Release
 
-`0.8.0` is currently distributed through GitHub. Open the [v0.8.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0), download and unpack **Source code (zip)**, then choose the unpacked directory in DSH under **Settings → Plugins → Add plugin** and enable it. From a local checkout, `plugin_manager(action: "install_bundle", target: "/absolute/path/dsh-prompt-polish")` is the equivalent.
+`0.8.0` is distributed through npm and GitHub. Open the [v0.8.0 Release](https://github.com/Moonlit-Pages/dsh-prompt-polish/releases/tag/v0.8.0), download and unpack **Source code (zip)**, then choose the unpacked directory in DSH under **Settings → Plugins → Add plugin** and enable it. From a local checkout, `plugin_manager(action: "install_bundle", target: "/absolute/path/dsh-prompt-polish")` is the equivalent.
 
-Restart DeepSeek Harness; an existing page can load the new client half after a refresh. npm `0.6.0` does not include the 0.7/0.8 refresh and local personalization features.
+Restart DeepSeek Harness; an existing page can load the new client half after a refresh.
 
 ### Install from npm (recommended)
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.6.0
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.8.0
 ```
 
-Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.6.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
+Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.8.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
 
 > **Always include the exact version, especially within 24 hours of a release.** pnpm 11 enables `minimumReleaseAge` by default. An unpinned install that names only the package may temporarily fall back to an older version. The Install button under Discover passes the exact version and does not take this unpinned fallback path.
 >
-> If a version fallback or compatibility error occurs, uninstall the incompatible or older version under **Settings → Plugins**, then use the exact-version command above or install `0.6.0` from Discover. An exact-version install adds the release to the profile's `minimumReleaseAgeExclude`. If the profile explicitly sets `minimumReleaseAgeStrict: true` and reports `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, add this to that profile's `pnpm-workspace.yaml` first:
+> If a version fallback or compatibility error occurs, uninstall the incompatible or older version under **Settings → Plugins**, then use the exact-version command above or install `0.8.0` from Discover. An exact-version install adds the release to the profile's `minimumReleaseAgeExclude`. If the profile explicitly sets `minimumReleaseAgeStrict: true` and reports `ERR_PNPM_NO_MATURE_MATCHING_VERSION`, add this to that profile's `pnpm-workspace.yaml` first:
 >
 > ```yaml
 > minimumReleaseAgeExclude:
->   - '@moonlitpages/dsh-prompt-polish@0.6.0'
+>   - '@moonlitpages/dsh-prompt-polish@0.8.0'
 > ```
 >
 > Then retry. Do not grant a DSH version exemption to `0.3.2` as a workaround.
@@ -59,7 +59,7 @@ Restart DeepSeek Harness after installation; on an existing page, a single refre
    https://moonlit-pages.github.io/dsh-prompt-polish/index.json
    ```
 
-3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.6.0` or a newer stable version, then install and enable it.
+3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.8.0` or a newer stable version, then install and enable it.
 4. Refresh the page. The **AI Polish** button and style selector appear on the left of the composer tool row.
 
 This index is self-hosted by the repository and is not an official DeepSeek index. DSH validates index format and version compatibility; the descriptions in the index are publisher-provided. The repository generates the index from npm-published versions with the official reference generator. The source list is in [`market/plugins.txt`](market/plugins.txt) and the maintainer procedure is in [`docs/PUBLISHING.md`](docs/PUBLISHING.md).
