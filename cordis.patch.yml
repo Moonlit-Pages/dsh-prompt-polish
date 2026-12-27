@@ -31,3 +31,9 @@
         # 本轮稳定结束后，在输入框上方给出本地确定性建议；不调用模型、不自动发送。
         # 设为 false 可关闭。模型生成建议将在后续阶段单独启用。
         nextStep: true
+        # 可选：本地规则没有证据时，是否调用当前会话/工作区模型生成建议。
+        # 默认关闭；开启后会把脱敏、限长的证据包发给所选 provider，并产生模型费用。
+        nextStepModel: false
+        nextStepTimeoutMs: 8000
+        nextStepMaxContextChars: 6000
+        nextStepMaxTokens: 260

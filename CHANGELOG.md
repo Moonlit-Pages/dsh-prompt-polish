@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-12-28
+
+- Added the opt-in `nextStepModel` path. Deterministic rules still win; only a completed, non-questioning turn with no local evidence and enough substantive context calls the configured session/default model.
+- Added `lib/next-step-model.js`: a bounded, redacted evidence pack built from `sessionQuery.readSession()`, recent user/assistant messages, goal state, open todos, tool outcomes, and edit target paths. Raw tool output, hidden reasoning, file contents, and secret-shaped values are not included.
+- The model must return strict JSON with one suggestion, cited evidence ids, and confidence. Unknown ids, unsupported backticked paths/commands/URLs/numbers, secret-shaped output, invalid JSON, missing evidence, and oversized suggestions are rejected with no card.
+- Added `nextStepModel` (default `false`), `nextStepTimeoutMs` (8000), `nextStepMaxContextChars` (6000), and `nextStepMaxTokens` (260). A missing route, provider failure, timeout, or insufficient context leaves local-only behavior intact.
+- Added 6 model-path/config tests. The suite now has 77 tests.
+- Verified in the live DSH desktop app: an ordinary status summary produced a grounded model card, and **Use** filled the editable composer without adding a turn. npm publication remains blocked by the account's EOTP requirement; GitHub Release is the current distribution channel.
+
 ## 0.5.0 — 2026-12-28
 
 - Added the opt-out local `nextStep` card. After an observed turn changes from running to idle, the composer stays empty and the window stays active for 2 seconds, the Host may offer one suggestion derived from a failed final tool result or an unchecked Markdown task in the final reply. No model is called and nothing is sent automatically. Clicking **Use** fills the editable Host draft without sending it.
