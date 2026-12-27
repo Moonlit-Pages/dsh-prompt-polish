@@ -6,7 +6,7 @@
 
 Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Harness. It offers three styles, optional session context, request details, multi-step undo, and continued polishing. The result is written back to the composer for your review and is **never sent automatically**.
 
-> Current version: `0.3.2`. Supported DSH range: `^0.3.0-rc.3`, validated against `0.3.0-rc.3`. All 56 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
+> Current version: `0.4.0`. Supported DSH range: `^0.4.0-rc.1`, validated against `0.4.0-rc.1`. All 56 automated tests and the package preflight pass. Minimum Node.js version: 20.11.
 
 - **AI Polish** sends the current draft to the Host, rewrites it into a clearer, structured, actionable prompt using the model configured for the current session/workspace, then writes it back to the composer. It does not send the draft.
 - **Three styles**: `Structured` (numbered requirements and output shape), `Concise` (shortest unambiguous version), and `Detailed` (scope, constraints, edge cases, acceptance criteria). Your choice is remembered; only the style name is stored, never the draft text.
@@ -27,10 +27,10 @@ Adds an **AI Polish** button to the left of the composer tool row in DeepSeek Ha
 ### Install from npm (recommended)
 
 ```sh
-dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.3.2
+dsh plugin --profile web add @moonlitpages/dsh-prompt-polish@0.4.0
 ```
 
-Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.3.2`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
+Restart DeepSeek Harness after installation; on an existing page, a single refresh is enough to load the client half. `npm view @moonlitpages/dsh-prompt-polish version` should return `0.4.0`, and `npm view @moonlitpages/dsh-prompt-polish dist-tags.latest` should point to the current stable version. The npm package is owned and maintained by `moonlitpages` (display name **Moonlit Pages**).
 
 ### Install from Discover
 
@@ -41,7 +41,7 @@ Restart DeepSeek Harness after installation; on an existing page, a single refre
    https://moonlit-pages.github.io/dsh-prompt-polish/index.json
    ```
 
-3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.3.2` or a newer stable version, then install and enable it.
+3. Search for **Prompt polish**. Confirm that the card names the npm package `@moonlitpages/dsh-prompt-polish` at version `0.4.0` or a newer stable version, then install and enable it.
 4. Refresh the page. The **AI Polish** button and style selector appear on the left of the composer tool row.
 
 This index is self-hosted by the repository and is not an official DeepSeek index. DSH validates index format and version compatibility; the descriptions in the index are publisher-provided. The repository generates the index from npm-published versions with the official reference generator. The source list is in [`market/plugins.txt`](market/plugins.txt) and the maintainer procedure is in [`docs/PUBLISHING.md`](docs/PUBLISHING.md).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-27
+
+- Verified against DeepSeek Harness `0.4.0-rc.1` and widened `engines.dsh` to `^0.4.0-rc.1` (the 0.4 line).
+- Replaced the removed `--dsw-alias-interactive-bg-hover` theme token with the supported `--dsw-alias-bg-layer-2` token and refreshed the theme-token whitelist from the DSH 0.4 runtime.
+- Verified the Host and Client surfaces the plugin uses are unchanged in 0.4: `webServer.register`, `connection` admission defaults, `sessionQuery.readSurface`, `llm.prepareCall`, `agents.get().model.current()`, `agentDefaultModel.currentSelection()`, `tools.register`, `inputActions`, and the `conversation.input.left` / `conversation.input.dock` slots.
+
 ## 0.3.2 — 2026-12-17
 
 - Split the README into complete Chinese and English editions, with matching product overview images.
